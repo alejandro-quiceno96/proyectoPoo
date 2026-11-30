@@ -3,6 +3,9 @@ package Controlador;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Administra la música de fondo y los efectos sonoros del juego.
+ */
 public class GestorAudio {
     private static GestorAudio instancia;
 
@@ -18,6 +21,10 @@ public class GestorAudio {
         registrarAudios();
     }
 
+    /**
+     * Devuelve la instancia compartida del gestor.
+     * @return el gestor de audio del juego
+     */
     public static synchronized GestorAudio getInstancia() {
         if (instancia == null) {
             instancia = new GestorAudio();
@@ -43,10 +50,19 @@ public class GestorAudio {
         rutasSonidos.put("VICTORIA", base + "sfx_victoria.wav");
     }
 
+    /**
+     * Controla si se pueden iniciar pistas de música.
+     * @param habilitada indica si se permite iniciar música
+     */
     public void setMusicaHabilitada(boolean habilitada) {
         musicaHabilitada = habilitada;
     }
 
+    /**
+     * Inicia una pista de fondo en bucle si la música está habilitada.
+     * @param clave identificador de la pista registrada
+     * @param volumenDecibelios ganancia solicitada en decibelios
+     */
     public void reproducirMusica(String clave, float volumenDecibelios) {
         if (!musicaHabilitada || silenciado || clave.equals(musicaActualNombre)) return;
 
@@ -65,6 +81,9 @@ public class GestorAudio {
         hiloMusicaActual.start();
     }
 
+    /**
+     * Detiene la pista de fondo activa.
+     */
     public void detenerMusica() {
         musicaActualNombre = "";
         if (tareaMusicaActual != null) {
@@ -77,6 +96,10 @@ public class GestorAudio {
         }
     }
 
+    /**
+     * Reproduce un efecto registrado en un hilo independiente.
+     * @param clave identificador del efecto
+     */
     public void reproducirEfecto(String clave) {
         if (silenciado) return;
 

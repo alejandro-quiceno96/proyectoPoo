@@ -2,18 +2,39 @@ package Modelo;
 
 import java.awt.*;
 
+/**
+ * Representa una gota, una flor, una pluma o un escudo que el jugador puede recoger.
+ */
 public class Recolectable extends Sprite {
 
     // Tipos de objetos que el oso puede recoger
+    /**
+     * Identificador del recolectable que aporta gotas y puntos.
+     */
     public static final int GOTA = 0;
+    /**
+     * Identificador del recolectable que recupera vida.
+     */
     public static final int FLOR = 1;
+    /**
+     * Identificador del recolectable que activa la transformación en cóndor.
+     */
     public static final int PLUMA = 2;
+    /**
+     * Identificador del recolectable que activa el escudo de niebla.
+     */
     public static final int ESCUDO = 3;
 
     private int tipo;
     private int contador = 0;
     private int yInicial;
 
+    /**
+     * Crea un objeto recolectable en la posición indicada.
+     * @param tipo identificador del tipo
+     * @param x coordenada horizontal inicial
+     * @param y coordenada vertical inicial
+     */
     public Recolectable(int tipo, int x, int y) {
         super(x, y);
         this.tipo = tipo;
@@ -28,6 +49,10 @@ public class Recolectable extends Sprite {
         }
     }
 
+    /**
+     * Desplaza el recolectable hacia la izquierda.
+     * @param velocidad desplazamiento horizontal en píxeles
+     */
     public void mover(int velocidad) {
         contador++;
         x -= velocidad;
@@ -35,14 +60,26 @@ public class Recolectable extends Sprite {
         y = yInicial + (int) (Math.sin(contador * 0.1) * 3);
     }
 
+    /**
+     * Comprueba si el recolectable pasó el borde de salida.
+     * @return verdadero si se puede retirar
+     */
     public boolean salioDePantalla() {
         return x + ancho < 0;
     }
 
+    /**
+     * Identifica el tipo de recolectable.
+     * @return identificador del tipo
+     */
     public int getTipo() {
         return tipo;
     }
 
+    /**
+     * Pinta el recolectable según su tipo.
+     * @param g contexto gráfico del panel
+     */
     public void dibujar(Graphics2D g) {
         // Los poderes tienen un brillo alrededor
         if (tipo == PLUMA || tipo == ESCUDO) {

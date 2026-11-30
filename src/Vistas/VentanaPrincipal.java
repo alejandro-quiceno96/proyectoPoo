@@ -6,6 +6,9 @@ import javax.swing.*;
 import java.awt.*;
 import java.net.URL;
 
+/**
+ * Coordina la navegación entre la bienvenida, las instrucciones, el juego y las zonas.
+ */
 public class VentanaPrincipal extends JFrame {
 
     private Image logoUAM;
@@ -18,6 +21,9 @@ public class VentanaPrincipal extends JFrame {
     private boolean musicaActiva = true;
     private boolean enJuego = false;
 
+    /**
+     * Crea la ventana principal y conecta los eventos de navegación.
+     */
     public VentanaPrincipal() {
 
         setTitle("PÁRAMO - El Guardián del Frailejón");

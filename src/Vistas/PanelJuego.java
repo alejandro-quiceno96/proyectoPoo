@@ -19,6 +19,9 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * Gestiona la partida, los controles, las colisiones y la interfaz de juego.
+ */
 public class PanelJuego extends JPanel {
 
     private static final int ANCHO = 770;
@@ -117,6 +120,9 @@ public class PanelJuego extends JPanel {
     private JButton btnMenu;
     private JButton btnMusica;
 
+    /**
+     * Inicializa los recursos, los controles y el ciclo de la partida.
+     */
     public PanelJuego() {
         setPreferredSize(new Dimension(ANCHO, ALTO));
         setFocusable(true);
@@ -508,7 +514,7 @@ public class PanelJuego extends JPanel {
                 boolean escudoBloqueaHumo = esHumo && tiempoEscudo > 0;
 
                 if (!escudoBloqueaHumo) {
-                    recibirGolpe(esHumo);
+                    recibirGolpe();
                 }
             }
         }
@@ -561,9 +567,9 @@ public class PanelJuego extends JPanel {
         }
     }
 
-    private void recibirGolpe(boolean esHumo) {
+    private void recibirGolpe() {
         // Como cóndor eres invencible
-        if (inmunidad > 0 || juegoTerminado || (tiempoCondor > 0 && !esHumo)) {
+        if (inmunidad > 0 || juegoTerminado || tiempoCondor > 0) {
             return;
         }
 
@@ -659,6 +665,10 @@ public class PanelJuego extends JPanel {
         tiempoMensaje = 90;
     }
 
+    /**
+     * Suma los metros enteros recorridos y los puntos extra.
+     * @return puntaje actual de la partida
+     */
     public int getPuntaje() {
         return (int) metros + puntosExtra;
     }
@@ -702,6 +712,9 @@ public class PanelJuego extends JPanel {
         repaint();
     }
 
+    /**
+     * Restablece el estado de la partida y vuelve a iniciar el temporizador.
+     */
     public void reiniciar() {
         obstaculos.clear();
         objetos.clear();
@@ -1026,22 +1039,41 @@ public class PanelJuego extends JPanel {
         dibujo.drawString(texto, x, y);
     }
 
+    /**
+     * Da acceso al control de reinicio de partida.
+     * @return botón Reintentar
+     */
     public JButton getBtnReintentar() {
         return btnReintentar;
     }
 
+    /**
+     * Da acceso al control de navegación a las zonas.
+     * @return botón Zonas
+     */
     public JButton getBtnZonas() {
         return btnZonas;
     }
 
+    /**
+     * Da acceso al control de retorno al menú principal.
+     * @return botón Menú
+     */
     public JButton getBtnMenu() {
         return btnMenu;
     }
 
+    /**
+     * Da acceso al control de la música de partida.
+     * @return botón Música
+     */
     public JButton getBtnMusica() {
         return btnMusica;
     }
 
+    /**
+     * Detiene el temporizador de la partida.
+     */
     public void detenerJuego() {
         if (gameLoop != null) {
             gameLoop.stop();

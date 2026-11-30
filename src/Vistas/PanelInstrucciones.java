@@ -4,6 +4,9 @@ import javax.swing.*;
 import java.awt.*;
 import java.net.URL;
 
+/**
+ * Muestra la guía visual del juego y permite volver al menú.
+ */
 public class PanelInstrucciones extends JPanel {
 
     // Dimensiones del panel (iguales a las del panel de bienvenida)
@@ -22,6 +25,9 @@ public class PanelInstrucciones extends JPanel {
 
     private JButton btnVolver;
 
+    /**
+     * Carga los recursos visuales y prepara el botón de salida.
+     */
     public PanelInstrucciones() {
 
         setPreferredSize(new Dimension(ANCHO, ALTO));
@@ -117,6 +123,10 @@ public class PanelInstrucciones extends JPanel {
         dibujo.dispose();
     }
 
+    /**
+     * Da acceso al control de retorno al menú.
+     * @return botón Volver
+     */
     public JButton getBtnVolver() {
         return btnVolver;
     }

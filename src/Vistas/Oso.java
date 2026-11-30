@@ -5,6 +5,9 @@
     import java.awt.*;
     import java.net.URL;
 
+    /**
+     * Gestiona la posición, los estados y las animaciones del oso protagonista.
+     */
     public class Oso {
 
         private int x;
@@ -58,6 +61,11 @@
 
         private Estado estado = Estado.CAMINAR_DERECHA;
 
+        /**
+         * Crea el personaje en una posición inicial.
+         * @param x coordenada horizontal inicial
+         * @param y coordenada vertical inicial
+         */
         public Oso(int x, int y) {
 
             this.x = x;
@@ -114,18 +122,34 @@
             }
         }
 
+        /**
+         * Consulta la posición horizontal del personaje.
+         * @return coordenada horizontal
+         */
         public int getX() {
             return x;
         }
 
+        /**
+         * Actualiza la posición horizontal del personaje.
+         * @param x nueva coordenada horizontal
+         */
         public void setX(int x) {
             this.x = x;
         }
 
+        /**
+         * Consulta la posición vertical del personaje.
+         * @return coordenada vertical
+         */
         public int getY() {
             return y;
         }
 
+        /**
+         * Actualiza la posición vertical del personaje.
+         * @param y nueva coordenada vertical
+         */
         public void setY(int y) {
             this.y = y;
         }
@@ -146,6 +170,10 @@
             }
         }
 
+        /**
+         * Actualiza el desplazamiento o la animación según el estado del personaje.
+         * @param anchoPanel ancho del panel en píxeles
+         */
         public void mover(int anchoPanel) {
 
             switch (estado) {
@@ -199,38 +227,60 @@
 
         // Métodos para el PanelJuego
 
+        /**
+         * Activa el estado de carrera del oso.
+         */
         public void correr() {
             estado = Estado.CAMINAR_DERECHA;
             animarCaminata(4);
         }
 
+        /**
+         * Activa el estado agachado del oso.
+         */
         public void agacharse() {
             estado = Estado.AGACHADO;
             animarCaminata(6);
         }
 
         // Se llama cuando el oso recoge la pluma para empezar desde el despegue
+        /**
+         * Inicia la transición hacia el vuelo del cóndor.
+         */
         public void empezarCondor() {
             estado = Estado.CONDOR;
             aleteo = 0;
         }
 
+        /**
+         * Actualiza la animación del cóndor.
+         */
         public void volarComoCondor() {
             estado = Estado.CONDOR;
             aleteo++;
         }
 
         // Empieza la animación de muerte
+        /**
+         * Inicia la animación de muerte del oso.
+         */
         public void morir() {
             estado = Estado.MUERTO;
             tiempoMuerte = 0;
         }
 
+        /**
+         * Avanza el contador de la animación de muerte.
+         */
         public void animarMuerte() {
             tiempoMuerte++;
         }
 
         // Caja de colisión: solo el cuerpo, sin el espacio vacío del sprite
+        /**
+         * Calcula la caja de colisión para el estado actual del personaje.
+         * @return rectángulo de colisión
+         */
         public Rectangle getBounds() {
             if (estado == Estado.CONDOR) {
                 return new Rectangle(x + 22, y + 22, 70, 66);
@@ -279,6 +329,10 @@
             }
         }
 
+        /**
+         * Pinta el fotograma actual del personaje.
+         * @param g contexto gráfico del panel
+         */
         public void dibujar(Graphics g) {
 
             Graphics2D dibujo = (Graphics2D) g.create();

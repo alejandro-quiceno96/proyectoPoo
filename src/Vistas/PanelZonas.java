@@ -11,6 +11,9 @@ import java.io.InputStream;
 import java.net.URL;
 import java.util.ArrayList;
 
+/**
+ * Presenta las zonas del páramo y los controles para descontaminarlas con las gotas acumuladas.
+ */
 public class PanelZonas extends JPanel {
 
     private static final int ANCHO = 770;
@@ -41,6 +44,9 @@ public class PanelZonas extends JPanel {
     // Contraseña para reiniciar todo el juego a cero
     private static final String CONTRASENA = "1234";
 
+    /**
+     * Prepara el panel y los controles de las zonas.
+     */
     public PanelZonas() {
         setPreferredSize(new Dimension(ANCHO, ALTO));
         setLayout(null);
@@ -179,6 +185,9 @@ public class PanelZonas extends JPanel {
     }
 
     // Se llama cada vez que se muestra el panel (las gotas pueden haber cambiado)
+    /**
+     * Actualiza los botones y la vista según el estado de las zonas.
+     */
     public void actualizar() {
         ArrayList<ZonaContaminada> zonas = GestorZonas.getZonas();
 
@@ -385,6 +394,10 @@ public class PanelZonas extends JPanel {
         dibujo.drawString(texto, x, y);
     }
 
+    /**
+     * Da acceso al control para salir de la pantalla de zonas.
+     * @return botón Volver
+     */
     public JButton getBtnVolver() {
         return btnVolver;
     }

@@ -2,11 +2,23 @@ package Modelo;
 
 import java.awt.*;
 
+/**
+ * Representa una trampa, una bolsa o una nube de humo con movimiento y colisión.
+ */
 public class Obstaculo extends Sprite {
 
     // Tipos de obstáculo (según las instrucciones del juego)
+    /**
+     * Identificador del obstáculo de tipo trampa.
+     */
     public static final int TRAMPA = 0;
+    /**
+     * Identificador del obstáculo de tipo bolsa.
+     */
     public static final int BOLSA = 1;
+    /**
+     * Identificador del obstáculo de tipo nube de humo.
+     */
     public static final int HUMO = 2;
 
     private int tipo;
@@ -18,6 +30,14 @@ public class Obstaculo extends Sprite {
     private double posX;
     private double posY;
 
+    /**
+     * Crea un obstáculo con sus dimensiones iniciales.
+     * @param tipo identificador del tipo
+     * @param x coordenada horizontal inicial
+     * @param y coordenada vertical inicial
+     * @param ancho ancho en píxeles
+     * @param alto alto en píxeles
+     */
     public Obstaculo(int tipo, int x, int y, int ancho, int alto) {
         super(x, y);
         this.tipo = tipo;
@@ -28,6 +48,10 @@ public class Obstaculo extends Sprite {
     }
 
     // Trampas y bolsas están en el suelo: se mueven con el camino
+    /**
+     * Desplaza el obstáculo a la izquierda.
+     * @param velocidad desplazamiento horizontal en píxeles
+     */
     public void mover(int velocidad) {
         contador++;
         x -= velocidad;
@@ -35,6 +59,12 @@ public class Obstaculo extends Sprite {
 
     // La nube de humo llega por detrás persiguiendo al oso: mientras está lejos
     // busca su altura, y cuando ya está cerca sigue derecho (hay que saltarla)
+    /**
+     * Desplaza el obstáculo hacia un objetivo.
+     * @param objetivoX coordenada horizontal del objetivo
+     * @param objetivoY coordenada vertical del objetivo
+     * @param rapidez desplazamiento solicitado por actualización
+     */
     public void perseguir(int objetivoX, int objetivoY, double rapidez) {
         contador++;
 
@@ -52,6 +82,10 @@ public class Obstaculo extends Sprite {
     }
 
     // En el suelo la nube avanza derecho a la altura en que salió
+    /**
+     * Desplaza la nube hacia la derecha.
+     * @param rapidez desplazamiento horizontal solicitado
+     */
     public void avanzar(double rapidez) {
         contador++;
         posX += rapidez;
@@ -61,11 +95,19 @@ public class Obstaculo extends Sprite {
     }
 
     // Caja de colisión un poco más pequeña que el dibujo para que sea justo
+    /**
+     * Calcula el área de colisión con un margen respecto al dibujo.
+     * @return rectángulo de colisión
+     */
     @Override
     public Rectangle getBounds() {
         return new Rectangle(x + 6, y + 6, ancho - 12, alto - 6);
     }
 
+    /**
+     * Comprueba si el obstáculo quedó fuera del área de juego.
+     * @return verdadero si se puede retirar
+     */
     public boolean salioDePantalla() {
         if (tipo == HUMO) {
             return x > 850;
@@ -73,10 +115,18 @@ public class Obstaculo extends Sprite {
         return x + ancho < 0;
     }
 
+    /**
+     * Identifica el tipo de obstáculo.
+     * @return identificador del tipo
+     */
     public int getTipo() {
         return tipo;
     }
 
+    /**
+     * Pinta el obstáculo según su tipo.
+     * @param g contexto gráfico del panel
+     */
     public void dibujar(Graphics2D g) {
         switch (tipo) {
             case TRAMPA:

@@ -5,16 +5,31 @@ import Modelo.ZonaContaminada;
 import java.io.*;
 import java.util.ArrayList;
 
+/**
+ * Conserva el saldo de gotas y el estado de descontaminación de las zonas.
+ */
 public class GestorZonas {
 
     private static final String ARCHIVO = "zonas.txt";
 
     // La primera zona cuesta 250 gotas, la segunda 500, y así sucesivamente
+    /**
+     * Costo en gotas de la primera zona.
+     */
     public static final int GOTAS_PRIMERA_ZONA = 250;
 
     // Resultados posibles al intentar limpiar una zona
+    /**
+     * Resultado de un intento de limpieza que no se pudo realizar.
+     */
     public static final int NO_SE_PUDO = 0;
+    /**
+     * Resultado de una limpieza que deja otras zonas pendientes.
+     */
     public static final int ZONA_LIMPIA = 1;
+    /**
+     * Resultado de completar la limpieza de todas las zonas.
+     */
     public static final int PARAMO_LIMPIO = 2;
 
     private static int gotas = 0;
@@ -57,6 +72,10 @@ public class GestorZonas {
     }
 
     // Suma las gotas que se recogieron en una partida
+    /**
+     * Suma las gotas de una partida y guarda el saldo.
+     * @param cantidad número de gotas que se agregan
+     */
     public static void agregarGotas(int cantidad) {
         cargar();
         gotas += cantidad;
@@ -65,6 +84,11 @@ public class GestorZonas {
 
     // Limpia una zona si hay gotas suficientes.
     // Cuando se limpian todas, el páramo se vuelve a contaminar
+    /**
+     * Gasta gotas para limpiar una zona. Al completar todas, inicia un nuevo ciclo de limpieza.
+     * @param indice posición de la zona en la lista, desde cero
+     * @return resultado de la operación según las constantes de esta clase
+     */
     public static int descontaminar(int indice) {
         cargar();
         ZonaContaminada zona = zonas.get(indice);
@@ -89,11 +113,19 @@ public class GestorZonas {
     }
 
     // Gotas que se necesitan para limpiar la zona en esa posición
+    /**
+     * Calcula el costo de limpiar una zona.
+     * @param indice posición de la zona en la lista, desde cero
+     * @return cantidad de gotas requeridas
+     */
     public static int getCosto(int indice) {
         return GOTAS_PRIMERA_ZONA * (indice + 1);
     }
 
     // Empieza de cero: todas las zonas contaminadas y sin gotas guardadas
+    /**
+     * Restablece el saldo de gotas y vuelve a contaminar todas las zonas.
+     */
     public static void empezarDeCero() {
         cargar();
         gotas = 0;
@@ -103,16 +135,28 @@ public class GestorZonas {
         guardar();
     }
 
+    /**
+     * Consulta el saldo acumulado de gotas.
+     * @return saldo disponible
+     */
     public static int getGotas() {
         cargar();
         return gotas;
     }
 
+    /**
+     * Consulta las zonas del juego.
+     * @return lista interna de zonas
+     */
     public static ArrayList<ZonaContaminada> getZonas() {
         cargar();
         return zonas;
     }
 
+    /**
+     * Cuenta las zonas descontaminadas en el ciclo actual.
+     * @return cantidad de zonas limpias
+     */
     public static int getZonasLimpias() {
         cargar();
         int cuenta = 0;

@@ -3,6 +3,9 @@ package Controlador;
 import javax.sound.sampled.*;
 import java.net.URL;
 
+/**
+ * Carga y reproduce un recurso de audio en el hilo que ejecuta la tarea.
+ */
 public class TareaAudio implements Runnable {
     private String nombre;
     private String ruta;
@@ -10,6 +13,13 @@ public class TareaAudio implements Runnable {
     private float volumenDecibelios;
     private Clip clip;
 
+    /**
+     * Configura la reproducción de un recurso de audio.
+     * @param nombre nombre usado para identificar la reproducción
+     * @param ruta ruta del recurso en el classpath
+     * @param esLoop indica si la pista se repite
+     * @param volumenDecibelios ganancia solicitada en decibelios
+     */
     public TareaAudio(String nombre, String ruta, boolean esLoop, float volumenDecibelios) {
         this.nombre = nombre;
         this.ruta = ruta;
@@ -17,6 +27,9 @@ public class TareaAudio implements Runnable {
         this.volumenDecibelios = volumenDecibelios;
     }
 
+    /**
+     * Abre el audio, lo reproduce y libera el clip al finalizar.
+     */
     @Override
     public void run() {
         try {
@@ -52,6 +65,9 @@ public class TareaAudio implements Runnable {
         }
     }
 
+    /**
+     * Detiene y cierra el clip si está disponible.
+     */
     public void detener() {
         if (clip != null) {
             if (clip.isRunning()) {

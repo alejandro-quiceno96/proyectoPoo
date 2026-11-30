@@ -7,6 +7,9 @@ import java.awt.*;
 import java.net.URL;
 import java.io.InputStream;
 
+/**
+ * Presenta el menú de inicio y la animación de bienvenida.
+ */
 public class    PanelBienvenida extends JPanel {
 
     //Fuentes
@@ -35,6 +38,9 @@ public class    PanelBienvenida extends JPanel {
     private JButton btnZonas;
     private JButton btnMusica;
 
+    /**
+     * Inicializa la pantalla de bienvenida y sus controles.
+     */
     public PanelBienvenida() {
 
         setPreferredSize(new Dimension(ANCHO, ALTO));
@@ -376,27 +382,49 @@ public class    PanelBienvenida extends JPanel {
         GestorAudio.getInstancia().reproducirMusica("MENU", -5.0f);
     }
 
+    /**
+     * Da acceso al control de inicio de partida.
+     * @return botón Iniciar
+     */
     public JButton getBtnIniciar() {
         return btnIniciar;
         
     }
 
+    /**
+     * Da acceso al control de navegación a las reglas del juego.
+     * @return botón Instrucciones
+     */
     public JButton getBtnInstrucciones() {
         return btnInstrucciones;
     }
 
+    /**
+     * Da acceso al control de navegación a las zonas.
+     * @return botón Zonas
+     */
     public JButton getBtnZonas() {
         return btnZonas;
     }
 
+    /**
+     * Da acceso al control de la música.
+     * @return botón Música
+     */
     public JButton getBtnMusica() {
         return btnMusica;
     }
 
+    /**
+     * Detiene el temporizador de la animación de bienvenida.
+     */
     public void detenerAnimacion() {
         timer.stop();
     }
 
+    /**
+     * Reactiva el temporizador de la animación de bienvenida.
+     */
     public void reanudarAnimacion() {
         timer.start();
     }

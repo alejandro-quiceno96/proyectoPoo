@@ -1,5 +1,6 @@
 package Vistas;
 
+import Controlador.GestorAudio;
 import Controlador.GestorZonas;
 import Controlador.Historial;
 import Modelo.Jugador;
@@ -503,7 +504,12 @@ public class PanelJuego extends JPanel {
             } else if (o.getTipo() == Obstaculo.TRAMPA && tiempoEscudo > 0) {
                 // El escudo de niebla te protege de las trampas
             } else {
-                recibirGolpe();
+                boolean esHumo = o.getTipo() == Obstaculo.HUMO;
+                boolean escudoBloqueaHumo = esHumo && tiempoEscudo > 0;
+
+                if (!escudoBloqueaHumo) {
+                    recibirGolpe(esHumo);
+                }
             }
         }
 
@@ -522,12 +528,14 @@ public class PanelJuego extends JPanel {
             case Recolectable.GOTA:
                 puntosExtra += 10;
                 gotasPartida++;
+                GestorAudio.getInstancia().reproducirEfecto("GOTA");
                 break;
 
             case Recolectable.FLOR:
                 if (vidas < VIDAS_MAXIMAS) {
                     vidas++;
                     mostrarMensaje("+1 VIDA");
+                    GestorAudio.getInstancia().reproducirEfecto("FLOR");
                 } else {
                     mostrarMensaje("VIDAS AL MÁXIMO");
                 }
@@ -542,22 +550,25 @@ public class PanelJuego extends JPanel {
                 if (osoY > 240) osoY = 240;
                 oso.empezarCondor();
                 mostrarMensaje("¡ERES UN CÓNDOR!");
+                GestorAudio.getInstancia().reproducirEfecto("CONDOR");
                 break;
 
             case Recolectable.ESCUDO:
                 tiempoEscudo = DURACION_ESCUDO;
                 mostrarMensaje("ESCUDO DE NIEBLA");
+                GestorAudio.getInstancia().reproducirEfecto("NIEBLA");
                 break;
         }
     }
 
-    private void recibirGolpe() {
+    private void recibirGolpe(boolean esHumo) {
         // Como cóndor eres invencible
-        if (inmunidad > 0 || tiempoCondor > 0 || juegoTerminado) {
+        if (inmunidad > 0 || juegoTerminado || (tiempoCondor > 0 && !esHumo)) {
             return;
         }
 
         vidas--;
+        GestorAudio.getInstancia().reproducirEfecto("DANO");
         inmunidad = DURACION_INMUNIDAD;
 
         if (vidas <= 0) {
@@ -639,6 +650,7 @@ public class PanelJuego extends JPanel {
         if (nuevoNivel > nivel) {
             nivel = nuevoNivel;
             mostrarMensaje("NIVEL " + nivel + " - ¡MÁS ENEMIGOS!");
+            GestorAudio.getInstancia().reproducirEfecto("VICTORIA");
         }
     }
 
@@ -654,6 +666,8 @@ public class PanelJuego extends JPanel {
     private void terminarJuego() {
         juegoTerminado = true;
         gameLoop.stop();
+        GestorAudio.getInstancia().detenerMusica();
+        GestorAudio.getInstancia().reproducirEfecto("GAME_OVER");
 
         // Las gotas se guardan para limpiar zonas contaminadas
         GestorZonas.agregarGotas(gotasPartida);
@@ -730,6 +744,7 @@ public class PanelJuego extends JPanel {
         btnReintentar.setVisible(false);
         btnZonas.setVisible(false);
         btnMenu.setVisible(false);
+        GestorAudio.getInstancia().reproducirMusica("GAMEPLAY", -6.0f);
 
         gameLoop.start();
         requestFocusInWindow();

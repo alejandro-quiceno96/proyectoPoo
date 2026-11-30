@@ -31,8 +31,15 @@ public class VentanaPrincipal extends JFrame {
         panelBienvenida = new PanelBienvenida();
         panelBienvenida.getBtnIniciar().addActionListener(e -> iniciarJuego());
         panelBienvenida.getBtnInstrucciones().addActionListener(e -> mostrarInstrucciones());
-        panelBienvenida.getBtnZonas().addActionListener(e -> mostrarZonasDesdeMenu());
-        panelBienvenida.getBtnMusica().addActionListener(e -> alternarMusica());
+        panelBienvenida.getBtnZonas().addActionListener(e -> {
+            GestorAudio.getInstancia().reproducirEfecto("BOTON");
+            mostrarZonasDesdeMenu();
+        });
+
+        panelBienvenida.getBtnMusica().addActionListener(e -> {
+            GestorAudio.getInstancia().reproducirEfecto("BOTON");
+            alternarMusica();
+        });
         add(panelBienvenida, BorderLayout.CENTER);
 
         // Panel de instrucciones (se muestra al presionar INSTRUCCIONES)
@@ -41,7 +48,10 @@ public class VentanaPrincipal extends JFrame {
 
         // Panel de zonas contaminadas (se limpian con las gotas recogidas)
         panelZonas = new PanelZonas();
-        panelZonas.getBtnVolver().addActionListener(e -> volverDeZonas());
+        panelZonas.getBtnVolver().addActionListener(e -> {
+            GestorAudio.getInstancia().reproducirEfecto("BOTON");
+            volverDeZonas();
+        });
 
         // Panel inferior de créditos
         add(crearPanelCreditos(), BorderLayout.SOUTH);
@@ -234,10 +244,10 @@ public class VentanaPrincipal extends JFrame {
         // 2. Quita el panel de bienvenida del centro y pone el panel del juego
         remove(panelBienvenida);
         panelJuego = new PanelJuego();
-        panelJuego.getBtnReintentar().addActionListener(e -> reintentarJuego());
-        panelJuego.getBtnMenu().addActionListener(e -> volverAlMenuDesdeJuego());
-        panelJuego.getBtnZonas().addActionListener(e -> mostrarZonasDesdeJuego());
-        panelJuego.getBtnMusica().addActionListener(e -> alternarMusica());
+        panelJuego.getBtnReintentar().addActionListener(e ->{GestorAudio.getInstancia().reproducirEfecto("BOTON"); reintentarJuego();});
+        panelJuego.getBtnMenu().addActionListener(e -> {GestorAudio.getInstancia().reproducirEfecto("BOTON"); volverAlMenuDesdeJuego();});
+        panelJuego.getBtnZonas().addActionListener(e -> {GestorAudio.getInstancia().reproducirEfecto("BOTON");mostrarZonasDesdeJuego();});
+        panelJuego.getBtnMusica().addActionListener(e -> {GestorAudio.getInstancia().reproducirEfecto("BOTON");alternarMusica();});
         actualizarTextoMusica();
         add(panelJuego, BorderLayout.CENTER);
 
@@ -339,6 +349,7 @@ public class VentanaPrincipal extends JFrame {
     private void alternarMusica() {
 
         musicaActiva = !musicaActiva;
+        GestorAudio.getInstancia().setMusicaHabilitada(musicaActiva);
 
         if (musicaActiva) {
             if (enJuego) {

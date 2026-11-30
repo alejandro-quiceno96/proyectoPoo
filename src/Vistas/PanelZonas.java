@@ -1,5 +1,6 @@
 package Vistas;
 
+import Controlador.GestorAudio;
 import Controlador.GestorZonas;
 import Controlador.Historial;
 import Modelo.ZonaContaminada;
@@ -120,7 +121,10 @@ public class PanelZonas extends JPanel {
             boton.setBounds(x + 15, y + ALTO_TARJETA - 32, ANCHO_TARJETA - 30, 24);
 
             final int indice = i;
-            boton.addActionListener(e -> limpiarZona(indice));
+            boton.addActionListener(e -> {
+                GestorAudio.getInstancia().reproducirEfecto("LIMPIAR");
+                limpiarZona(indice);
+            });
 
             botonesLimpiar.add(boton);
             add(boton);
@@ -148,7 +152,10 @@ public class PanelZonas extends JPanel {
         btnReiniciar.setFocusPainted(false);
         btnReiniciar.setCursor(new Cursor(Cursor.HAND_CURSOR));
         btnReiniciar.setBounds(25, ALTO - 33, 90, 24);
-        btnReiniciar.addActionListener(e -> pedirContrasena());
+        btnReiniciar.addActionListener(e -> {
+            GestorAudio.getInstancia().reproducirEfecto("BOTON");
+            pedirContrasena();
+        });
         add(btnReiniciar);
 
         actualizar();

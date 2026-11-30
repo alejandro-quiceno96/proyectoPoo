@@ -373,6 +373,7 @@ public class    PanelBienvenida extends JPanel {
         dibujarTitulos(dibujo);
 
         dibujo.dispose();
+        GestorAudio.getInstancia().reproducirMusica("MENU", -5.0f);
     }
 
     public JButton getBtnIniciar() {

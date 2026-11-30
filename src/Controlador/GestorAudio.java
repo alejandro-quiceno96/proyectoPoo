@@ -10,6 +10,7 @@ public class GestorAudio {
     private TareaAudio tareaMusicaActual;
     private Thread hiloMusicaActual;
     private String musicaActualNombre = "";
+    private boolean musicaHabilitada = true;
     private boolean silenciado = false;
 
     private GestorAudio() {
@@ -42,8 +43,12 @@ public class GestorAudio {
         rutasSonidos.put("VICTORIA", base + "sfx_victoria.wav");
     }
 
+    public void setMusicaHabilitada(boolean habilitada) {
+        musicaHabilitada = habilitada;
+    }
+
     public void reproducirMusica(String clave, float volumenDecibelios) {
-        if (silenciado || clave.equals(musicaActualNombre)) return;
+        if (!musicaHabilitada || silenciado || clave.equals(musicaActualNombre)) return;
 
         detenerMusica();
         String ruta = rutasSonidos.get(clave);

@@ -1,5 +1,6 @@
 package Vistas;
 
+import Controlador.ControlPS5;
 import Controlador.GestorAudio;
 
 import javax.swing.*;
@@ -20,6 +21,9 @@ public class VentanaPrincipal extends JFrame {
     // Para prender y apagar la música
     private boolean musicaActiva = true;
     private boolean enJuego = false;
+
+    // Timer que lee el control de PS5 en todas las pantallas
+    private Timer timerControl;
 
     /**
      * Crea la ventana principal y conecta los eventos de navegación.
@@ -67,6 +71,37 @@ public class VentanaPrincipal extends JFrame {
         pack();
         setLocationRelativeTo(null);
         setVisible(true);
+
+        iniciarControl();
+    }
+
+    // Revisa el control de PS5 cada 16 ms (igual que el juego)
+    private void iniciarControl() {
+        ControlPS5 control = ControlPS5.getInstancia();
+
+        timerControl = new Timer(16, e -> {
+            control.actualizar();
+
+            // Si hay una ventanita abierta (pedir nombre o contraseña) no se hace nada
+            if (!isActive()) {
+                return;
+            }
+
+            if (enJuego && panelJuego != null) {
+                panelJuego.usarControl(control);
+            } else if (panelBienvenida.getParent() != null) {
+                // Menú: X inicia, Triángulo instrucciones, Cuadrado zonas, Options música
+                if (control.equis()) panelBienvenida.getBtnIniciar().doClick();
+                else if (control.triangulo()) panelBienvenida.getBtnInstrucciones().doClick();
+                else if (control.cuadrado()) panelBienvenida.getBtnZonas().doClick();
+                else if (control.options()) panelBienvenida.getBtnMusica().doClick();
+            } else if (panelInstrucciones.getParent() != null) {
+                if (control.circulo()) panelInstrucciones.getBtnVolver().doClick();
+            } else if (panelZonas.getParent() != null) {
+                if (control.circulo()) panelZonas.getBtnVolver().doClick();
+            }
+        });
+        timerControl.start();
     }
 
     private void cargarLogo() {

@@ -1,5 +1,6 @@
 package Vistas;
 
+import Controlador.ControlPS5;
 import Controlador.GestorAudio;
 import Controlador.GestorZonas;
 import Controlador.Historial;
@@ -79,6 +80,10 @@ public class PanelJuego extends JPanel {
     private boolean saltoPresionado = false;
     private boolean arriba = false;
     private boolean abajo = false;
+
+    // Lo mismo pero con el control de PS5
+    private boolean arribaControl = false;
+    private boolean abajoControl = false;
 
     // Elementos que aparecen en el camino
     private ArrayList<Obstaculo> obstaculos = new ArrayList<>();
@@ -267,6 +272,32 @@ public class PanelJuego extends JPanel {
         });
     }
 
+    /**
+     * Revisa los botones del control de PS5. La ventana lo llama en cada frame.
+     * @param control el control de PS5
+     */
+    public void usarControl(ControlPS5 control) {
+        // Al terminar: X reintenta, Cuadrado va a zonas y Círculo al menú
+        if (btnReintentar.isVisible()) {
+            if (control.equis()) btnReintentar.doClick();
+            else if (control.cuadrado()) btnZonas.doClick();
+            else if (control.circulo()) btnMenu.doClick();
+            return;
+        }
+
+        // Saltar igual que con el teclado: una vez por cada vez que se presiona
+        boolean subir = control.arriba();
+        if (subir && !arribaControl) {
+            saltar();
+        }
+        arribaControl = subir;
+        abajoControl = control.abajo();
+
+        if (control.options()) {
+            btnMusica.doClick();
+        }
+    }
+
     private void saltar() {
         if (juegoTerminado || muriendo || tiempoCondor > 0) {
             return;
@@ -324,8 +355,8 @@ public class PanelJuego extends JPanel {
 
         if (tiempoCondor > 0) {
             // Como cóndor se vuela con arriba y abajo
-            if (arriba) osoY -= 5;
-            if (abajo) osoY += 5;
+            if (arriba || arribaControl) osoY -= 5;
+            if (abajo || abajoControl) osoY += 5;
 
             if (osoY < 20) osoY = 20;
             if (osoY > 240) osoY = 240;
@@ -349,7 +380,7 @@ public class PanelJuego extends JPanel {
         }
 
         // Agacharse (S o Flecha Abajo) solo en el suelo
-        if (abajo && !enElAire) {
+        if ((abajo || abajoControl) && !enElAire) {
             oso.agacharse();
         } else {
             oso.correr();
@@ -575,6 +606,7 @@ public class PanelJuego extends JPanel {
 
         vidas--;
         GestorAudio.getInstancia().reproducirEfecto("DANO");
+        ControlPS5.getInstancia().vibrar(300);
         inmunidad = DURACION_INMUNIDAD;
 
         if (vidas <= 0) {
@@ -726,6 +758,8 @@ public class PanelJuego extends JPanel {
         saltoPresionado = false;
         arriba = false;
         abajo = false;
+        arribaControl = false;
+        abajoControl = false;
 
         vidas = VIDAS_INICIALES;
         velocidad = VELOCIDAD_INICIAL;

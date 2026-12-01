@@ -7,5 +7,15 @@
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
+    <orderEntry type="module-library">
+      <library name="Jamepad">
+        <CLASSES>
+          <root url="jar://$MODULE_DIR$/lib/jamepad-2.30.0.0.jar!/" />
+          <root url="jar://$MODULE_DIR$/lib/gdx-jnigen-loader-2.2.0.jar!/" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
   </component>
 </module>

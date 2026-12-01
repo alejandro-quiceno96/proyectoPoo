@@ -17,6 +17,23 @@ Videojuego de escritorio en Java y Swing, desarrollado para la materia de Progra
 | `S` o `↓` | Agacharse. En modo cóndor, sirven para bajar. |
 | `M` | Activar o desactivar la música. |
 
+### Control de PS5 (DualSense)
+
+El juego también se puede jugar con el control de PS5 por Bluetooth o por cable. Se usa la librería [Jamepad](https://github.com/libgdx/Jamepad), que ya está en la carpeta `lib` y agregada al módulo de IntelliJ.
+
+Para conectarlo por Bluetooth: mantén presionados **PS + Create** hasta que la barra de luz parpadee y elige *DualSense Wireless Controller* en los ajustes de Bluetooth del computador. Conéctalo antes de abrir el juego.
+
+| Botón | Acción |
+|---|---|
+| `X` o flecha arriba | Saltar / doble salto. En modo cóndor, subir. |
+| Flecha abajo | Agacharse. En modo cóndor, bajar. |
+| `Options` | Activar o desactivar la música. |
+| Menú: `X` / `Triángulo` / `Cuadrado` | Iniciar / Instrucciones / Zonas. |
+| Fin de partida: `X` / `Cuadrado` / `Círculo` | Reintentar / Zonas / Menú. |
+| Instrucciones y Zonas: `Círculo` | Volver. |
+
+El control vibra cuando el oso recibe un golpe. Si no hay control conectado, el juego funciona normal con el teclado.
+
 ## Mecánicas
 
 - Empiezas con **3 vidas**. El frailejón recupera una vida hasta un máximo de **5**.
@@ -32,7 +49,7 @@ Videojuego de escritorio en Java y Swing, desarrollado para la materia de Progra
 |---|---|
 | [`src/Modelo`](src/Modelo) | Jugadores, obstáculos, recolectables, sprites y zonas contaminadas. |
 | [`src/Vistas`](src/Vistas) | Ventana principal, paneles, controles y animaciones del protagonista. |
-| [`src/Controlador`](src/Controlador) | Audio, historial de puntajes y progreso de las zonas. |
+| [`src/Controlador`](src/Controlador) | Audio, control de PS5, historial de puntajes y progreso de las zonas. |
 | [`src/resources`](src/resources) | Imágenes, fuentes y archivos de sonido. |
 
 El juego usa un `Timer` de Swing para actualizar la partida y hilos de Java para reproducir audio. Los puntajes se guardan localmente en `puntajes.txt`. El saldo de gotas y el progreso de descontaminación se guardan en `zonas.txt`.
